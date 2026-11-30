@@ -65,6 +65,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # user-init.elf is gitignored and embedded by the kernel via include_bytes!,
+      # so clippy must build it before compiling the workspace.
+      - name: build EL0 userland
+        working-directory: vivanta-boot
+        run: ./tools/build-user-init.sh
       - name: clippy (correctness lints denied)
         working-directory: vivanta-boot
         run: cargo clippy --workspace --target aarch64-unknown-none -- -D clippy::correctness
