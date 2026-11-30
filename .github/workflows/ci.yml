@@ -46,6 +46,9 @@ jobs:
           bad=$(git ls-files -s | awk '$1=="100644" && $4 ~ /\.sh$/ {print $4}')
           if [ -n "$bad" ]; then echo "these must be 755:"; echo "$bad"; exit 1; fi
           echo "exec bits ok"
+      - name: repository inventory
+        if: always()
+        run: python3 tools/inventory.py --check
 
   # Host-runnable units run natively on x86_64 — no emulation involved.
   test:
