@@ -2,6 +2,8 @@
 >
 # ADR-017: Unified Execution Context
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted; supersedes [ADR-012](ADR-012-execution-model.md) · [ADR index](README.md)
+
 ## Status
 
 Accepted

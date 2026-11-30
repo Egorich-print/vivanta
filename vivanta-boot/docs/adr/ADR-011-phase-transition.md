@@ -2,6 +2,8 @@
 >
 # ADR-011: Phase Transition — Research Prototype → Engineering Platform
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 ## Status
 
 Accepted

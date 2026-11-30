@@ -27,6 +27,7 @@ Do not mass-move frozen files merely for aesthetic symmetry: old documents and e
 | Current state | `STATUS.md` + source-linked audits |
 | Current work order | `ROADMAP.md` |
 | Navigation | `docs/INDEX.md` + generated `docs/INVENTORY.md` |
+| Kernel decisions and RFCs | `vivanta-boot/docs/README.md` + ADR/RFC registries |
 | Kernel behavior | `vivanta-boot/kernel/src/` and QEMU gates |
 | ISA boundary | `vivanta-boot/arch-api/` + `arch-aarch64/` |
 | Boot handover | `vivanta-boot/boot-info/` + ADR-021 |

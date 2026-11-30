@@ -1,5 +1,7 @@
 # ADR-030: Paging Architecture — Mechanism and Policy
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 **Status:** Accepted  
 **Date:** 2026-07-30  
 **Related:** ADR-015 (Arch Boundary Contracts), ADR-019 (User Page Permissions), ADR-021 (BootInfo Escape Prevention)

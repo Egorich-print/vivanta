@@ -1,5 +1,7 @@
 # ADR-012: Execution Model — ThreadContext vs ExceptionFrame
 
+> **Navigation:** Superseded decision · **Lifecycle:** Superseded by [ADR-017](ADR-017-unified-execution-context.md) · [ADR index](README.md)
+
 ## Status
 
 Superseded by ADR-017 (2026-07-17)

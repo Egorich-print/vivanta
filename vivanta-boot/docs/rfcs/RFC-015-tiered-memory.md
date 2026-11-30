@@ -1,5 +1,7 @@
 # RFC-015: Tiered Memory
 
+> **Navigation:** Reference design · **Lifecycle:** Historical “Frozen” header; multiple measured memory tiers remain absent · [Current interpretation](README.md)
+
 ## Status
 
 **Frozen** (per ADR-011).

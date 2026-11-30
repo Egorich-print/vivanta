@@ -1,5 +1,7 @@
 # ADR-036: The portable base supports ARMv7-A as a build target
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted; build portability only, not an ARMv7 boot claim · [ADR index](README.md)
+
 ## Status
 Accepted
 

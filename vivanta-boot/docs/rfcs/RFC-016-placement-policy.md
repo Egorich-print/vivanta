@@ -1,5 +1,7 @@
 # RFC-016: Placement Policy
 
+> **Navigation:** Reference design · **Lifecycle:** Historical “Frozen” header; policy code is not hardware calibration · [Current interpretation](README.md)
+
 ## Status
 
 **Frozen** (per ADR-011).

@@ -1,5 +1,7 @@
 # ADR-021: BootInfo Escape Prevention
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 **Status:** Accepted  
 **Date:** 2026-07-19  
 **Related:** ADR-015 (Arch Boundary Contracts), RFC-008 (Boot Protocol), RFC-009 (Platform Capability Model)

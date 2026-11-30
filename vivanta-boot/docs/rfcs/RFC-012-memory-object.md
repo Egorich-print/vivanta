@@ -1,5 +1,7 @@
 # RFC-012: Memory Object — Architectural Experiment
 
+> **Navigation:** Reference design · **Lifecycle:** Historical “Frozen” header; see [current interpretation](README.md) · Current authority: ADR-030…034 and source
+
 ## Status
 
 **Frozen** (per ADR-011).

@@ -67,6 +67,7 @@ SMP, a general network stack, and a POSIX-first filesystem are not on the daily-
 ## Documentation
 
 - **[Documentation graph](docs/INDEX.md)** — the fastest route to any area.
+- **[Kernel docs](vivanta-boot/docs/README.md)** — architecture, ADR/RFC lifecycle, and verification links.
 - **[STATUS.md](STATUS.md)** — verified state and known correctness limits.
 - **[ROADMAP.md](ROADMAP.md)** — active sequence, not aspirational feature lists.
 - **[Repository guide](docs/REPOSITORY_GUIDE.md)** — ownership, placement, and archive rules.

@@ -40,7 +40,8 @@ graph TD
 | Where is a file? | [INVENTORY.md](INVENTORY.md) | Regenerate with `python3 tools/inventory.py` |
 | Where may new material go? | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Path ownership table below |
 | What is the product target? | [TB-176FL dossier](hardware/texet-tb176fl/README.md) | Sibling ADR-0013 and measured handover |
-| What defines the kernel boundary? | [Current architecture](../vivanta-boot/docs/architecture/current-architecture.md), [ADRs](../vivanta-boot/docs/adr/) | `arch-api`, `boot-info`, kernel source |
+| What defines the kernel boundary? | [Kernel documentation graph](../vivanta-boot/docs/README.md), [ADRs](../vivanta-boot/docs/adr/README.md) | `arch-api`, `boot-info`, kernel source |
+| Which ADR or RFC is current? | [ADR registry](../vivanta-boot/docs/adr/README.md), [RFC registry](../vivanta-boot/docs/rfcs/README.md) | Lifecycle, supersession, implementation links |
 | What is broken? | [State review](audit/2026-11-24-state-review.md), [Global audit](audit/2026-09-24-global-audit.md) | Correctness mission and QEMU gates |
 | How do I run checks? | [CI/CD](tooling/ci-cd.md) | `.github/workflows/ci.yml`, `tools/gate.sh` |
 | What is historical? | [History](history/), [archive](archive/), [legacy specs](../specs/) | Not authoritative for current code |
