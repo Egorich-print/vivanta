@@ -491,8 +491,9 @@ The first genuine isolated EL0 process. Not just a jump — a runtime environmen
 
 | Target | Timing | Verified state (2026-09-29) |
 |--------|--------|------------------------------|
-| QEMU AArch64 | ✅ Baseline (always active) | **The only working configuration**; advisory-gated (18 markers) |
-| RK3568 | ✅ Active (primary) — *corrected* | EL2 diagnostic only, does not link the kernel; board in Maskrom, boot unconfirmed |
+| QEMU AArch64 | ✅ Baseline (always active) | **The only working Vivanta kernel configuration**; advisory-gated (18 markers) |
+| **teXet TB-176FL (RK2906, ARMv7-A)** | **Active — first product / daily-driver target (owner, 2026-11-30)** | Sibling minimal bare-metal kernel boots on the device and has driven E Ink; **Vivanta itself has not booted there**. Reuse the sibling's measured handover and portable E Ink/reader crates. See [hardware dossier](../hardware/texet-tb176fl/README.md) |
+| RK3568 | Secondary AArch64 diagnostic target — *reprioritised 2026-11-30* | EL2 diagnostic only, does not link the kernel; board in Maskrom, boot unconfirmed |
 | Raspberry Pi 3B+ | Post-V3 (Device Graph + Driver model) — *corrected* | Already links the kernel and builds an SD image; **code written, never run**. Awaiting the V3 Device Graph, not a V7 item |
 | Qualcomm SDM660 (lavender) | Post-V3 | Prints 5 lines and spins; never ran. Not silicon-ready |
 | X96Q / Sumavision Q5 | *(not in the 2026-07 list)* | Link the kernel but are not bootable on silicon today (16 KiB boot stack; missing `CPACR_EL1`; no console on Amlogic) |

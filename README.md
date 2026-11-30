@@ -190,7 +190,7 @@ roadmap live in [`docs/`](docs/).
 - [Architecture decision records](vivanta-boot/docs/adr/) — 18 ADRs, ADR-011 … ADR-035 (016, 024, 025 were never written)
 - [CI/CD](docs/tooling/ci-cd.md) — pipelines, release flow, local ritual
 - [Platform bring-up notes](vivanta-boot/PLATFORM_BRINGUP.md) — per-board boot state
-- [Hardware dossiers](docs/hardware/) — RK3568 board truth, SDM660/whyred surveys, AIBOX-1684X recon
+- [Hardware dossiers](docs/hardware/) — **teXet TB-176FL first product target**, RK3568 diagnostics, SDM660/whyred surveys, AIBOX-1684X recon
 - [ROADMAP.md](ROADMAP.md) and [master roadmap](docs/architecture/master-roadmap.md) — engineering plan
 - [Vision: network services & distributed OS](vivanta-boot/docs/rfc/network-services-vision.md)
 
