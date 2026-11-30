@@ -110,9 +110,11 @@ Vivanta не является UNIX/NT-клоном. Отложенные фун�
 
 ## 6. Кремний и визуал
 
-RK3568 остаётся основной аппаратной целью, но плата требует восстановления загрузки и UART-подтверждения. Прошитый mainline U-Boot не содержит необходимых HDMI/DRM/VOP display-драйверов. Поэтому первый визуал — QEMU text console на framebuffer через virtio-gpu и маркер `[DISPLAY] text console online PASS`. RK3568 HDMI откладывается до пересборки U-Boot либо самостоятельной реализации display stack.
+**Уточнение владельца 2026-11-30:** первое продуктовое устройство и daily-driver — **teXet TB-176FL (RK2906, Cortex-A8 r3p2, ARMv7-A, E Ink 600×800)**. RK3568 становится вторичной AArch64 diagnostic/bring-up платформой.
 
-Плоский device IR рекомендуется завершить до virtio-gpu, чтобы не создавать очередной board-specific драйвер.
+В sibling-проекте `texet-tb176fl` уже принят ADR-0013 о Vivanta как базе; его minimal bare-metal kernel загружался на физическом устройстве, а panel drive был зафиксирован 2026-11-10. Vivanta должна переиспользовать measured handover и существующие portable `no_std` E Ink/document/reader crates, но сама на книге ещё не загружалась. Первый продуктовый визуал — существующий E Ink path на TB-176FL, а не новый virtio-gpu/HDMI path. Подробности и гейты: `docs/hardware/texet-tb176fl/README.md`.
+
+Это требует настоящей реализации `arch-armv7a`, а не только portable-base compile gate. Отсутствие DTB и неподтверждённый GIC base являются явными входными ограничениями. Гонка планировщика, COW и lifecycle остаются обязательной ступенью 0; смена приоритета железа не разрешает переносить нестабильный scheduler без фикса.
 
 ## 7. План действий и приёмка
 

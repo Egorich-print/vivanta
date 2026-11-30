@@ -195,7 +195,7 @@ vivanta-boot/
 - [Архитектурные решения](vivanta-boot/docs/adr/) — 18 ADR, ADR-011 … ADR-035 (016, 024, 025 не написаны)
 - [CI/CD](docs/tooling/ci-cd.md) — пайплайны, релизный флоу, локальный ритуал
 - [Заметки по bring-up платформ](vivanta-boot/PLATFORM_BRINGUP.md) — состояние загрузки по каждой плате
-- [Досье по железу](docs/hardware/) — правда по RK3568, обследования SDM660/whyred, разведка AIBOX-1684X
+- [Досье по железу](docs/hardware/) — **teXet TB-176FL как первое продуктовое устройство**, диагностика RK3568, обследования SDM660/whyred, разведка AIBOX-1684X
 - [ROADMAP.md](ROADMAP.md) и [мастер-роадмап](docs/architecture/master-roadmap.md) — инженерный план
 - [Видение: сетевые сервисы и распределённая ОС](vivanta-boot/docs/rfc/network-services-vision.md)
 
