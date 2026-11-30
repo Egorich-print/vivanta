@@ -1,5 +1,7 @@
 # ADR-034: Copy-on-Write for Anonymous Private Memory
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted; open correctness debt is tracked in repository status · [ADR index](README.md)
+
 ## Status
 Accepted
 

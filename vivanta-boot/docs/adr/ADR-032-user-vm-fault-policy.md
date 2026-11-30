@@ -1,5 +1,7 @@
 # ADR-032: User Virtual Memory — Fault Classification, Mapping States and Backing Ownership
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 ## Status
 Accepted
 

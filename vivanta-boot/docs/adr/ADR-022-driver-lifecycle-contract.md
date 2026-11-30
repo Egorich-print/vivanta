@@ -1,5 +1,7 @@
 # ADR-022: Minimal Driver Lifecycle Contract
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 **Status:** Accepted  
 **Date:** 2026-07-19  
 **Related:** ADR-011 (Phase Transition), ADR-014 (Architectural Boundaries), ADR-020 (System Runtime Ownership)

@@ -1,5 +1,7 @@
 # ADR-031: Virtual Address Space and Page-Table Frame Ownership
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 ## Status
 Accepted
 

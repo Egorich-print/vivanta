@@ -1,5 +1,7 @@
 # ADR-033: User/Kernel Syscall ABI
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 ## Status
 Accepted
 

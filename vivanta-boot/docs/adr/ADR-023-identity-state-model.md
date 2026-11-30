@@ -1,5 +1,7 @@
 # ADR-023: IdentityState Model
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted; persistent identity remains future work · [ADR index](README.md)
+
 **Status:** Accepted  
 **Date:** 2026-07-19  
 **Related:** RFC-001 (Identity Model), RFC-004 (Recovery Seed Format), ADR-011 (Phase Transition)

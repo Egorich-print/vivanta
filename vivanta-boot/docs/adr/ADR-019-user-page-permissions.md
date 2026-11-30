@@ -1,5 +1,7 @@
 # ADR-019: User Page Permissions and EL0 Memory Model
 
+> **Navigation:** Active proposal · **Lifecycle:** Proposed, amended · [ADR index](README.md) · [Documentation graph](../README.md)
+
 ## Status
 Proposed (amended 2026-08-21: AP encoding table corrected for user
 read-only pages; see §1a and docs/investigations/WX-user-code-ap-encoding.md)

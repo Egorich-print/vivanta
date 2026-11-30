@@ -1,5 +1,7 @@
 # ADR-018: User Entry Transition Model
 
+> **Navigation:** Active proposal · **Lifecycle:** Proposed — implementation does not implicitly ratify this decision · [ADR index](README.md)
+
 ## Status
 Proposed
 

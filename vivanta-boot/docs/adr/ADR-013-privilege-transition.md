@@ -1,5 +1,7 @@
 # ADR-013: Privilege Transition Model — EL1 ↔ EL0
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 ## Status
 
 Accepted

@@ -1,5 +1,7 @@
 # RFC-014: Hardware Graph
 
+> **Navigation:** Reference design · **Lifecycle:** Vision, deferred · [RFC index](README.md) · Related: [ADR-022](../adr/ADR-022-driver-lifecycle-contract.md)
+
 ## Status
 
 **Vision document** (per ADR-011).

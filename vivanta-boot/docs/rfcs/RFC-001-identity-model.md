@@ -1,5 +1,7 @@
 # RFC-001: Persistent Device Identity
 
+> **Navigation:** Reference design · **Lifecycle:** Design intent · [RFC index](README.md) · Related: [ADR-023](../adr/ADR-023-identity-state-model.md)
+
 ## Status
 
 **Design intent** (per ADR-011).

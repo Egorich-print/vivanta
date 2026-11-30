@@ -1,5 +1,7 @@
 # RFC (Vision): Network Services Architecture and Reticulum Integration
 
+> **Navigation:** Reference vision · **Lifecycle:** Deferred · [RFC index](../rfcs/README.md) · [Documentation graph](../README.md)
+
 ## Status
 
 Vision (Deferred)

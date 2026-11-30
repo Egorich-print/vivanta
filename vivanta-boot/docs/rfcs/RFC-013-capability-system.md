@@ -1,5 +1,7 @@
 # RFC-013: Capability System
 
+> **Navigation:** Reference design · **Lifecycle:** Historical “Frozen” header; enforcement remains deferred · [Current interpretation](README.md)
+
 ## Status
 
 **Frozen** (per ADR-011).

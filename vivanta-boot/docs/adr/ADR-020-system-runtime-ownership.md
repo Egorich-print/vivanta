@@ -1,5 +1,7 @@
 # ADR-020: System Runtime Ownership
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 **Status:** Accepted  
 **Date:** 2026-07-19  
 **Related:** ADR-014 (Architectural Boundaries), ADR-015 (Arch Boundary Contracts)

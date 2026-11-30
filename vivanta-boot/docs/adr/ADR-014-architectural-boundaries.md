@@ -2,6 +2,8 @@
 >
 # ADR-014: Architectural Boundaries
 
+> **Navigation:** Active decision · **Lifecycle:** Accepted · [ADR index](README.md) · [Documentation graph](../README.md)
+
 **Status:** Accepted  
 **Date:** 2026-07-14  
 **Supersedes:** —  

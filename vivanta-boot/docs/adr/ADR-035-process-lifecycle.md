@@ -1,5 +1,7 @@
 # ADR-035: Process Lifecycle Management
 
+> **Navigation:** Active proposal · **Lifecycle:** Proposed — partial process support is not ratification or completion · [ADR index](README.md)
+
 ## Status
 Proposed
 
