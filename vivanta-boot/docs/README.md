@@ -32,7 +32,7 @@ Use the chain **purpose → decision → implementation → verification**. An R
 | What comes next? | [Repository roadmap](../../ROADMAP.md) | [ARMv7-A decision](adr/ADR-036-armv7a-portable-base.md) |
 | How is the kernel structured? | [Current architecture](architecture/current-architecture.md) | [Repository layout](architecture/repository-layout.md), ADR-014/015 |
 | Which decisions are binding? | [ADR index](adr/README.md) | Linked source and runtime gates |
-| What is still only proposed? | ADR-018, ADR-019, ADR-035 in the [ADR index](adr/README.md) | Implementation is not ratification |
+| What is still only proposed? | ADR-018, ADR-019, ADR-035, ADR-040 in the [ADR index](adr/README.md) | Implementation is not ratification |
 | What explains long-term intent? | [RFC index](rfcs/README.md), [network vision](rfc/network-services-vision.md) | Reference only; no feature claim |
 | What failed or needed diagnosis? | [Investigations](investigations/) | Linked fixes and QEMU evidence |
 | What did a milestone prove? | [Milestones](milestones/), [architecture milestones](architecture/milestones/) | Historical scope and evidence |
@@ -43,7 +43,7 @@ Use the chain **purpose → decision → implementation → verification**. An R
 |---|---|---|
 | Architecture | [Current snapshot](architecture/current-architecture.md), [principles](architecture/principles.md), [repository layout](architecture/repository-layout.md) | ADR-014/015; workspace dependency graph |
 | Execution | [Execution context](architecture/execution-context.md), [scheduler invariants](scheduler-invariants.md) | ADR-017/018/019; scheduler and EL0 QEMU gates |
-| Memory | [Address space](architecture/address-space.md), [memory geometry](architecture/memory-geometry.md), [resource model](memory_architecture.md) | ADR-030…034; host tests and VM QEMU gates |
+| Memory | [Address space](architecture/address-space.md), [memory geometry](architecture/memory-geometry.md), [resource model](memory_architecture.md) | ADR-030…034; ADR-040 (proposed); host tests and VM QEMU gates |
 | Interrupts | [Interrupt model](architecture/interrupt-model.md) | ADR-017; INV-002; preemption gates |
 | Platform bring-up | [Hardware checklist](architecture/hardware-bringup-checklist.md), [validation matrix](architecture/platform-validation-matrix.md), [platform guide](../PLATFORM_BRINGUP.md) | ADR-036; target builds and measured hardware evidence |
 
