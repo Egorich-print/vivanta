@@ -24,6 +24,9 @@ graph TD
     A032 --> A034[ADR-034 COW]
     A034 --> A035[ADR-035 Process lifecycle]
     A011 --> A036[ADR-036 ARMv7-A portable base]
+    A017 --> A040[ADR-040 Resource contracts]
+    A020 --> A040
+    A035 --> A040
 ```
 
 ## Active decisions
@@ -48,6 +51,7 @@ graph TD
 | [034](ADR-034-cow-semantics.md) | Anonymous private-memory COW | Accepted | `kernel/src/vmm`; COW gates; open ownership debt remains in status |
 | [035](ADR-035-process-lifecycle.md) | Process lifecycle model | **Proposed** | Partial process support; lifecycle/reaping remains a correctness path |
 | [036](ADR-036-armv7a-portable-base.md) | ARMv7-A portable-base build target | Accepted | `tools/armv7-portability.sh`; CI build job; no ARMv7 boot claim |
+| [040](ADR-040-resource-contracts.md) | Resource contracts and critical-set reservation | **Proposed** | Design only; no ledger or enforcement; blocked by the stage-0 correctness work |
 
 ## Superseded decisions
 

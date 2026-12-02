@@ -41,6 +41,7 @@ graph TD
 | Where may new material go? | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Path ownership table below |
 | What is the product target? | [TB-176FL dossier](hardware/texet-tb176fl/README.md) | Sibling ADR-0013 and measured handover |
 | What defines the kernel boundary? | [Kernel documentation graph](../vivanta-boot/docs/README.md), [ADRs](../vivanta-boot/docs/adr/README.md) | `arch-api`, `boot-info`, kernel source |
+| How are CPU, memory and I/O governed under load? | [ADR-040](../vivanta-boot/docs/adr/ADR-040-resource-contracts.md) (Proposed) | No ledger or enforcement yet; stage-0 correctness gates block it |
 | Which ADR or RFC is current? | [ADR registry](../vivanta-boot/docs/adr/README.md), [RFC registry](../vivanta-boot/docs/rfcs/README.md) | Lifecycle, supersession, implementation links |
 | What is broken? | [State review](audit/2026-11-24-state-review.md), [Global audit](audit/2026-09-24-global-audit.md) | Correctness mission and QEMU gates |
 | How do I run checks? | [CI/CD](tooling/ci-cd.md) | `.github/workflows/ci.yml`, `tools/gate.sh` |
