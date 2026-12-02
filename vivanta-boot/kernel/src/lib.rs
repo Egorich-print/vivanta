@@ -2058,8 +2058,10 @@ pub unsafe fn kernel_main(info: &BootInfo) -> ! {
             // dangerous case (a thread stranded Ready while actually running) is
             // caught by running_count != 1.
             let rcount = scheduler::running_thread_count();
-            vivanta_boot_common::println!("  [G4] running_count={} (expect 1)", rcount);
             assert_eq!(rcount, 1, "G4 FAIL: expected exactly one Running thread");
+            // Print the marker only after the assertion: a PASS line in the
+            // serial log must not survive a failed G4 check.
+            vivanta_boot_common::println!("  [G4] running_count={} (expect 1)", rcount);
 
             // Failpoint harness summary (wave 1.1). Printed here, after every
             // gate has run and outside any armed window, so reporting does
