@@ -40,4 +40,9 @@ unsafe extern "Rust" {
     /// Unconditionally enable interrupts.
     /// Use with caution — no RAII protection.
     pub fn enable_interrupts();
+
+    /// Whether IRQs are currently unmasked (PSTATE.I == 0).
+    /// Used by the scheduler failpoint to inject only the real defect
+    /// condition, and by gates that must not lie about interrupt state.
+    pub fn interrupts_enabled() -> bool;
 }

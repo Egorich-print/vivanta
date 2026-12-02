@@ -51,3 +51,17 @@ pub extern "Rust" fn disable_interrupts() -> vivanta_arch_api::interrupts::Inter
 pub extern "Rust" fn enable_interrupts() {
     enable();
 }
+
+/// Whether IRQs are currently unmasked (PSTATE.I == 0).
+#[unsafe(no_mangle)]
+pub extern "Rust" fn interrupts_enabled() -> bool {
+    let daif: u64;
+    unsafe {
+        core::arch::asm!(
+            "mrs {}, daif",
+            out(reg) daif,
+            options(nomem, nostack, preserves_flags)
+        );
+    }
+    (daif & (1 << 7)) == 0
+}

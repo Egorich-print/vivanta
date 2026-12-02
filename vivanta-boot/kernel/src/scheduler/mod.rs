@@ -449,11 +449,21 @@ fn yield_now_with(origin: SwitchOrigin, frame: usize) {
         );
     }
     // We are running as `next` again (it was set Running before the switch).
-    // Interrupt state is not part of the saved context, so adopt the
-    // kernel-wide policy explicitly and drop the guard WITHOUT restoring: the
-    // DAIF it captured belongs to the outgoing thread, and restoring it here
-    // can leave the incoming thread with IRQs masked forever.
-    unsafe { vivanta_arch_api::interrupts::enable_interrupts() };
+    //
+    // A timer-originated resume is still inside the exception epilogue: the
+    // interrupted frame is live on the kernel stack. Unmasking here lets a
+    // second tick nest inside that epilogue and overwrite the saved context.
+    // Keep IRQs masked and let the vector epilogue restore SPSR in the same
+    // `eret` that retires the frame.
+    //
+    // `frame == 0` is the current proxy for a resume that is not timer-driven
+    // (a voluntary yield from thread context). A syscall-originated yield also
+    // passes 0 today but still has a live frame; that window is W1 step 2 in
+    // docs/planning/mission-2026-12/00-front.md and must not be mistaken for
+    // "fixed" by this condition.
+    if frame == 0 {
+        unsafe { vivanta_arch_api::interrupts::enable_interrupts() };
+    }
     core::mem::forget(_guard);
 
     // Failpoint F3 — nested scheduler entry inside the resume window.
@@ -473,7 +483,17 @@ fn yield_now_with(origin: SwitchOrigin, frame: usize) {
     #[cfg(feature = "sched-failpoint")]
     {
         failpoint::RESUME_UNMASKS.fetch_add(1, Ordering::Relaxed);
-        if failpoint::is_armed(failpoint::FP_F3_RESUME_NESTED) {
+        if frame != 0 {
+            failpoint::RESUME_IN_FRAME.fetch_add(1, Ordering::Relaxed);
+        }
+        // F3 must inject the CAUSE, not the consequence: a live timer frame
+        // with IRQs actually unmasked. Before the fix this is true and the
+        // reproducer fires; after it, the condition is false and the fire
+        // mode stays clean.
+        if failpoint::is_armed(failpoint::FP_F3_RESUME_NESTED)
+            && frame != 0
+            && unsafe { vivanta_arch_api::interrupts::interrupts_enabled() }
+        {
             failpoint::RESUME_NESTED_ENTRIES.fetch_add(1, Ordering::Relaxed);
             schedule_tick();
             maybe_reschedule(frame);
