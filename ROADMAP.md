@@ -31,4 +31,6 @@ The first daily-driver target is the **teXet TB-176FL E Ink reader** (RK2906, si
 
 The [documentation graph](docs/INDEX.md) is the navigation authority. [docs/INVENTORY.md](docs/INVENTORY.md) is regenerated from Git by `tools/inventory.py`. Active documents must link to verification or source; frozen history is preserved but not used as current truth.
 
+Long-horizon order: [long-term ladder](docs/planning/long-term-ladder.md). Current front: [mission 2026-12](docs/planning/mission-2026-12/00-front.md).
+
 Detailed research remains in [the master roadmap](docs/architecture/master-roadmap.md), the [TB-176FL dossier](docs/hardware/texet-tb176fl/README.md), and the [state review](docs/audit/2026-11-24-state-review.md).

@@ -82,6 +82,7 @@ FAULT_RE='PANIC|EXCEPTION|Data Abort|CPU halted'
 reproduced=0
 clean=0
 nested_total=0
+rif_total=0
 
 for i in $(seq 1 "${ITERATIONS}"); do
     # Same invocation shape as tools/qemu-gates.sh: the guest has no disk,
@@ -98,7 +99,11 @@ for i in $(seq 1 "${ITERATIONS}"); do
 
     deadline=$(( SECONDS + 300 ))
     while kill -0 "${QEMU_PID}" 2>/dev/null; do
-        if grep -qE "${TERMINAL}|${FAULT_RE}" "${LOG}"; then
+        # TERMINAL contains `[G4]`; grepping it as a regex turns the brackets
+        # into a character class and the loop never breaks (it waited the full
+        # 300 s deadline on every clean run). Match the terminal as a fixed
+        # string and keep the fault pattern as a regex.
+        if grep -qF "${TERMINAL}" "${LOG}" || grep -qE "${FAULT_RE}" "${LOG}"; then
             break
         fi
         if (( SECONDS >= deadline )); then
@@ -112,6 +117,10 @@ for i in $(seq 1 "${ITERATIONS}"); do
     hits="$(grep -oE 'nested_entries=[0-9]+' "${LOG}" | head -1 | cut -d= -f2 || true)"
     hits="${hits:-0}"
     nested_total=$(( nested_total + hits ))
+
+    rif="$(grep -oE 'resume_in_frame=[0-9]+' "${LOG}" | head -1 | cut -d= -f2 || true)"
+    rif="${rif:-0}"
+    rif_total=$(( rif_total + rif ))
 
     reached=0
     grep -qF "${TERMINAL}" "${LOG}" && reached=1
@@ -145,6 +154,7 @@ echo "==> faulting runs:         ${reproduced}"
 # The counter is printed at the end of boot, so a run that FAULTED never
 # reports it — it is only meaningful for clean runs.
 echo "==> nested entries fired:  ${nested_total} (reported by clean runs only)"
+echo "==> timer-resume samples:  ${rif_total} (resume_in_frame, clean runs only)"
 
 if [[ "${MODE}" == "control" ]]; then
     echo
@@ -166,7 +176,13 @@ if [[ "${reproduced}" -gt 0 ]]; then
     exit 1
 fi
 
+if [[ "${reproduced}" -eq 0 && "${rif_total}" -eq 0 ]]; then
+    echo "RESULT: no nesting and no timer-resume samples — the experiment is inconclusive."
+    echo "        The window was not exercised; do not read this as a fix."
+    exit 1
+fi
+
 echo "RESULT: the failpoint did NOT reproduce the race in ${ITERATIONS} runs."
-echo "        The window is narrower than the failpoint reaches — refine the"
-echo "        injection point before attempting a fix."
+echo "        The causal condition (live frame + IRQs unmasked) was not present."
+echo "        If timer-resume samples were observed, this is the expected post-fix outcome."
 exit 0

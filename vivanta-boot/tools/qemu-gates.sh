@@ -105,19 +105,45 @@ check() {
     fi
 }
 
+# The G4 claim is about an exact count. A substring check accepts
+# `running_count=10` as `running_count=1`; match the whole sentence instead.
+check_g4() {
+    if grep -qE '^[[:space:]]*\[G4\] running_count=1 \(expect 1\)' "${LOG}"; then
+        echo "PASS: [G4] running_count=1 (exact)"
+    else
+        echo "FAIL: [G4] running_count=1 (exact)"
+        FAIL=1
+    fi
+}
+
 echo "==> gate markers"
-for m in "${MARKERS[@]}"; do check "$m"; done
+for m in "${MARKERS[@]}"; do
+    if [ "$m" = '[G4] running_count=1' ]; then
+        check_g4
+    else
+        check "$m"
+    fi
+done
 
 if grep -qE 'PANIC|EXCEPTION|G4 FAIL' "${LOG}"; then
     echo "FAIL: panic/exception present"
     FAIL=1
 fi
-[ "${finished}" = 1 ] || echo "WARN: terminal marker not reached before stop"
+if [ "${finished}" != 1 ]; then
+    echo "FAIL: terminal marker not reached before stop"
+    FAIL=1
+fi
 
 total=${#MARKERS[@]}
 found=0
 for m in "${MARKERS[@]}"; do
-    if grep -qF "$m" "${LOG}"; then found=$((found + 1)); fi
+    if [ "$m" = '[G4] running_count=1' ]; then
+        if grep -qE '^[[:space:]]*\[G4\] running_count=1 \(expect 1\)' "${LOG}"; then
+            found=$((found + 1))
+        fi
+    elif grep -qF "$m" "${LOG}"; then
+        found=$((found + 1))
+    fi
 done
 echo "==> markers: ${found}/${total}"
 

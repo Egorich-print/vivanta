@@ -9,7 +9,7 @@ Bare-metal no_std ОС на Rust для AArch64: загрузка под QEMU д
 
 ## Состояние
 
-2026-11-30: QEMU-загрузка, MMU, планировщик, ELF/EL0 работают; на физическом железе не грузилась. Блокеры: гонка планировщика, COW off-by-one, teardown, ARMv7 — заглушка.
+2026-12-02: QEMU-загрузка, MMU, планировщик, ELF/EL0 работают; timer-resume окно гонки планировщика закрыто (causal failpoint, control 5/5, fire 5/5, QEMU 10/10); syscall/exit окна и COW/teardown остаются. На физическом железе не грузилась; ARMv7 — заглушка.
 
 - Стек: —
 - Git: https://github.com/Egorich-print/vivanta.git · ветка `main` · последний upstream-коммит 2026-12-01
@@ -39,6 +39,7 @@ docs/INDEX.md — граф документов; docs/INVENTORY.md — все ф
 
 - `docs/INDEX.md` — карта всех документов проекта
 - `docs/REPOSITORY_GUIDE.md` — правила размещения и три контура (active/reference/frozen)
+- `docs/planning/long-term-ladder.md` — долгосрочная лестница; `docs/planning/mission-2026-12/00-front.md` — ближайший фронт
 - `docs/history/` — журналы сессий и handoff (растёт, здесь не дублируется)
 - Vault: `~/Documents/Obsidian Vault/Projects/Vivanta/`
 

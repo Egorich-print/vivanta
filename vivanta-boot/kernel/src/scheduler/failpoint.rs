@@ -73,6 +73,10 @@ pub const FP_F2_CONSUMED_NO_SWITCH: u64 = 1 << 2;
 
 /// Number of times the resume path re-enabled interrupts.
 pub static RESUME_UNMASKS: AtomicU64 = AtomicU64::new(0);
+/// Number of resumes with a live exception frame (`frame != 0`). This is the
+/// population F3 must sample; zero means the timer-resume window was never
+/// exercised and a clean fire run proves nothing.
+pub static RESUME_IN_FRAME: AtomicU64 = AtomicU64::new(0);
 /// Number of nested scheduler entries forced by F3.
 pub static RESUME_NESTED_ENTRIES: AtomicU64 = AtomicU64::new(0);
 /// Number of forced ticks injected by F1.
@@ -186,8 +190,9 @@ pub fn report() {
         EL0_SP_DELTA.load(Ordering::Relaxed),
     );
     vivanta_boot_common::println!(
-        "  [FP] resume_unmasks={} nested_entries={} store_switch_ticks={} consumed_no_switch={}",
+        "  [FP] resume_unmasks={} resume_in_frame={} nested_entries={} store_switch_ticks={} consumed_no_switch={}",
         RESUME_UNMASKS.load(Ordering::Relaxed),
+        RESUME_IN_FRAME.load(Ordering::Relaxed),
         RESUME_NESTED_ENTRIES.load(Ordering::Relaxed),
         STORE_SWITCH_TICKS.load(Ordering::Relaxed),
         CONSUMED_NO_SWITCH.load(Ordering::Relaxed),
