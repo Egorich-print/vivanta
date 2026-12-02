@@ -37,6 +37,8 @@ graph TD
 |---|---|---|
 | What works now? | [STATUS.md](../STATUS.md) | `vivanta-boot/tools/qemu-gates.sh`, [CI/CD](tooling/ci-cd.md) |
 | What happens next? | [ROADMAP.md](../ROADMAP.md) | [State review](audit/2026-11-24-state-review.md) |
+| What is the long-term order of work? | [Long-term ladder](planning/long-term-ladder.md) | Each rung has exit evidence; ROADMAP is the current critical path |
+| What is the current front? | [Mission 2026-12](planning/mission-2026-12/00-front.md) | W0–W5; no hardware testing; gates in the document |
 | Where is a file? | [INVENTORY.md](INVENTORY.md) | Regenerate with `python3 tools/inventory.py` |
 | Where may new material go? | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Path ownership table below |
 | What is the product target? | [TB-176FL dossier](hardware/texet-tb176fl/README.md) | Sibling ADR-0013 and measured handover |

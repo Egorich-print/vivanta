@@ -1,6 +1,6 @@
 # Vivanta — current status
 
-**Updated:** 2026-11-30 · **Scope:** current tree, not historical milestone claims.
+**Updated:** 2026-12-02 · **Scope:** current tree, not historical milestone claims.
 
 ## Evidence tiers
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | AArch64 boot / exceptions | Working on QEMU | FP/SIMD target preambles need per-target correction |
 | PMM / MMU / VMM | Implemented | COW registry has an off-by-one ownership defect |
-| Scheduler | Implemented | Resume-side interrupt race remains open |
+| Scheduler | Implemented | Timer-resume window closed 2026-12-02 (causal failpoint; control 5/5, fire 5/5, QEMU 10/10). Syscall/exit resume windows remain open |
 | ELF + EL0 + syscalls | Implemented | 13 live syscalls; three reserved; no general userland platform |
 | Process lifecycle | Partial | AS/mapping/kernel-stack teardown is incomplete; `execve` is not transactional |
 | ARMv7-A | Portable base only | `arch-armv7a` is still a stub; no Vivanta ARMv7 execution target |
@@ -27,7 +27,7 @@
 
 ## Current correctness blockers
 
-1. **Scheduler race:** IRQs can be unmasked on the resume side while an exception frame is live.
+1. **Scheduler race:** the timer-resume window is closed (2026-12-02: causal failpoint, control 5/5, fire 5/5, QEMU 10/10). A syscall-originated yield still has a live frame while IRQs are unmasked; that window remains open.
 2. **COW refcount:** a shared frame can be returned to PMM while a parent still maps it.
 3. **Lifecycle:** `waitpid`, `remove_thread`, and `sys_kill` do not share a complete teardown.
 4. **Gate honesty:** some non-marker checks print PASS without sufficient assertions.
@@ -37,7 +37,7 @@ The evidence and fix order are in [the state review](docs/audit/2026-11-24-state
 
 ## CI truth
 
-`main` is protected. Required checks are `lint`, `test`, `clippy`, and `build`; force-pushes are disabled. `image` also runs in the workflow. `qemu` executes the serial gate but remains advisory until the scheduler race is closed.
+`main` is protected. Required checks are `lint`, `test`, `clippy`, and `build`; force-pushes are disabled. `image` also runs in the workflow. `qemu` executes the serial gate but remains advisory until the remaining syscall/exit resume windows are closed and N=30 consecutive green runs are recorded.
 
 Releases are not the current distribution channel. Jenkins owns the repository release hook; the `assets` release stores third-party RPi boot firmware for CI and is not a Vivanta release.
 
